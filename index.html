@@ -57,11 +57,10 @@ footer{text-align:center;color:var(--mut);padding:30px 16px 50px;font-size:14px}
 </style></head><body><div class="bg"></div>
 <header class="hero">
 <span class="tag">Graphic Designer</span>
-<h1>عبدالرحمن جمال</h1>
+<h1>Abdelrahman Gamal<br><span style="font-size:.62em">عبدالرحمن جمال</span></h1>
 <p class="role">جرافيك ديزاينر</p>
 <p class="sub">بصمم بوسترات وعروض وإعلانات سوشيال ميديا للمعامل والعيادات والدكاترة. اضغط على أي تصميم تشوفه كبير.</p>
 <a class="cta" href="#works">شوف التصاميم ↓</a>
-<div class="stats"><div class="stat"><b id="s1">0</b><span>تصميم</span></div><div class="stat"><b>3</b><span>أقسام</span></div></div>
 <div class="marq" style="margin-top:34px;width:100%"><div class="track" id="track"></div></div>
 </header>
 <section class="works" id="works"><h2>أعمالي</h2><p class="lead">اختار القسم، واضغط على التصميم عشان تفتحه</p>
@@ -72,9 +71,8 @@ footer{text-align:center;color:var(--mut);padding:30px 16px 50px;font-size:14px}
 const D=[{"c": "lab", "src": "img/6-lab-50.jpg", "t": "بوستر خصم 50% على التحاليل"}, {"c": "lab", "src": "img/8-lab-brand.jpg", "t": "هوية معمل"}, {"c": "lab", "src": "img/13-lab-namecard.jpg", "t": "كارت تعريفي"}, {"c": "lab", "src": "img/7-lab-banner.jpg", "t": "بانر معمل"}, {"c": "lab", "src": "img/12-lab-kids25.jpg", "t": "كارت خصم 25%"}, {"c": "lab", "src": "img/9-lab-cashback.jpg", "t": "بانر كاش باك"}, {"c": "lab", "src": "img/5-lab-100.jpg", "t": "خصم 100 جنيه كاش باك"}, {"c": "lab", "src": "img/10-lab-friday.jpg", "t": "جمعة مباركة"}, {"c": "lab", "src": "img/11-lab-friday25.jpg", "t": "عرض الجمعة 25%"}, {"c": "lab", "src": "img/14-lab-oct6.jpg", "t": "ذكرى نصر 6 أكتوبر"}, {"c": "lab", "src": "img/15-lab-opening.jpg", "t": "دعوة افتتاح فرع"}, {"c": "series", "src": "img/17-omar-intro.jpg", "t": "إعلان سلسلة معلومة تهم صحتك"}, {"c": "series", "src": "img/16-omar-bp.jpg", "t": "توعية: ضغط الدم"}, {"c": "series", "src": "img/19-omar-stomach.jpg", "t": "توعية: جرثومة المعدة"}, {"c": "series", "src": "img/18-omar-mawlid.jpg", "t": "عرض المولد النبوي"}, {"c": "clinic", "src": "img/3-doc-karim.jpg", "t": "عرض عيادة عيون"}, {"c": "clinic", "src": "img/4-doc-mohamed.jpg", "t": "عرض عيادة نساء وتوليد"}, {"c": "clinic", "src": "img/2-doc-abubakr.jpg", "t": "عرض عيادة عظام"}, {"c": "clinic", "src": "img/20-pharmacy.jpg", "t": "بوستر خصم لصيدلية"}];
 const cats=[['all','الكل'],['lab','معامل'],['series','سلسلة توعية'],['clinic','عيادات وصيدلية']];
 const $=id=>document.getElementById(id);let cur='all',list=D.slice(),idx=0;
-$('s1').textContent=D.length;
 $('track').innerHTML=D.concat(D).map(d=>'<img loading="lazy" src="'+d.src+'" alt="'+d.t+'" data-s="'+d.src+'">').join('');
-$('chips').innerHTML=cats.map(c=>'<button class="chip'+(c[0]=='all'?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'<small>'+(c[0]=='all'?D.length:D.filter(d=>d.c==c[0]).length)+'</small></button>').join('');
+$('chips').innerHTML=cats.map(c=>'<button class="chip'+(c[0]=='all'?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>').join('');
 $('grid').innerHTML=D.map((d,i)=>'<figure class="card" tabindex="0" data-c="'+d.c+'" data-s="'+d.src+'"><img loading="lazy" src="'+d.src+'" alt="'+d.t+'"><figcaption class="cap">'+d.t+'</figcaption></figure>').join('');
 const cards=[...document.querySelectorAll('.card')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});

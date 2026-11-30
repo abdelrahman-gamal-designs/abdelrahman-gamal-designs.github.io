@@ -79,7 +79,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 cards.forEach(c=>io.observe(c));
 $('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));cards.forEach(c=>{c.classList.toggle('hide',cur!='all'&&c.dataset.c!=cur);if(!c.classList.contains('hide'))c.classList.add('in')})};
 function vis(){return D.filter(d=>cur=='all'||d.c==cur)}
-function show(i){list=vis();idx=(i+list.length)%list.length;const d=list[idx];$('li').src=d.src;$('li').alt=d.t;$('lt').textContent=d.t;$('lc').textContent=(idx+1)+' من '+list.length}
+function show(i){list=vis();idx=(i+list.length)%list.length;const d=list[idx];$('li').src=d.src;$('li').alt=d.t;$('lt').textContent=d.t;}
 function open(src){list=vis();let i=list.findIndex(d=>d.src==src);if(i<0){cur='all';list=D;i=D.findIndex(d=>d.src==src)}show(i);$('lb').classList.add('open');document.body.style.overflow='hidden'}
 function close(){$('lb').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('click',e=>{const c=e.target.closest('.card,.track img');if(c&&!$('lb').classList.contains('open'))open(c.dataset.s)});

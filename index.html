@@ -62,3 +62,30 @@ footer{text-align:center;color:var(--mut);padding:30px 16px 50px;font-size:14px}
 <p class="sub">بصمم بوسترات وعروض وإعلانات سوشيال ميديا للمعامل والعيادات والدكاترة. اضغط على أي تصميم تشوفه كبير.</p>
 <a class="cta" href="#works">شوف التصاميم ↓</a>
 <div class="marq" style="margin-top:34px;width:100%"><div class="track" id="track"></div></div>
+</header>
+<section class="works" id="works"><h2>أعمالي</h2><p class="lead">اختار القسم، واضغط على التصميم عشان تفتحه</p>
+<div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+<footer>التصاميم كما صممتها بدون أي تعديل</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lx" aria-label="إغلاق">✕</button><button class="pv" id="lp" aria-label="السابق">›</button><button class="nx" id="ln" aria-label="التالي">‹</button><img id="li" alt=""><div class="t" id="lt"></div><div class="n" id="lc"></div></div>
+<script>
+const D=[{"c": "lab", "src": "img/6-lab-50.jpg", "t": "بوستر خصم 50% على التحاليل"}, {"c": "lab", "src": "img/8-lab-brand.jpg", "t": "هوية معمل"}, {"c": "lab", "src": "img/13-lab-namecard.jpg", "t": "كارت تعريفي"}, {"c": "lab", "src": "img/7-lab-banner.jpg", "t": "بانر معمل"}, {"c": "lab", "src": "img/12-lab-kids25.jpg", "t": "كارت خصم 25%"}, {"c": "lab", "src": "img/9-lab-cashback.jpg", "t": "بانر كاش باك"}, {"c": "lab", "src": "img/5-lab-100.jpg", "t": "خصم 100 جنيه كاش باك"}, {"c": "lab", "src": "img/10-lab-friday.jpg", "t": "جمعة مباركة"}, {"c": "lab", "src": "img/11-lab-friday25.jpg", "t": "عرض الجمعة 25%"}, {"c": "lab", "src": "img/14-lab-oct6.jpg", "t": "ذكرى نصر 6 أكتوبر"}, {"c": "lab", "src": "img/15-lab-opening.jpg", "t": "دعوة افتتاح فرع"}, {"c": "series", "src": "img/17-omar-intro.jpg", "t": "إعلان سلسلة معلومة تهم صحتك"}, {"c": "series", "src": "img/16-omar-bp.jpg", "t": "توعية: ضغط الدم"}, {"c": "series", "src": "img/19-omar-stomach.jpg", "t": "توعية: جرثومة المعدة"}, {"c": "series", "src": "img/18-omar-mawlid.jpg", "t": "عرض المولد النبوي"}, {"c": "clinic", "src": "img/3-doc-karim.jpg", "t": "عرض عيادة عيون"}, {"c": "clinic", "src": "img/4-doc-mohamed.jpg", "t": "عرض عيادة نساء وتوليد"}, {"c": "clinic", "src": "img/2-doc-abubakr.jpg", "t": "عرض عيادة عظام"}, {"c": "clinic", "src": "img/20-pharmacy.jpg", "t": "بوستر خصم لصيدلية"}];
+const cats=[['all','الكل'],['lab','معامل'],['series','سلسلة توعية'],['clinic','عيادات وصيدلية']];
+const $=id=>document.getElementById(id);let cur='all',list=D.slice(),idx=0;
+$('track').innerHTML=D.concat(D).map(d=>'<img loading="lazy" src="'+d.src+'" alt="'+d.t+'" data-s="'+d.src+'">').join('');
+$('chips').innerHTML=cats.map(c=>'<button class="chip'+(c[0]=='all'?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>').join('');
+$('grid').innerHTML=D.map((d,i)=>'<figure class="card" tabindex="0" data-c="'+d.c+'" data-s="'+d.src+'"><img loading="lazy" src="'+d.src+'" alt="'+d.t+'"><figcaption class="cap">'+d.t+'</figcaption></figure>').join('');
+const cards=[...document.querySelectorAll('.card')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+cards.forEach(c=>io.observe(c));
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));cards.forEach(c=>{c.classList.toggle('hide',cur!='all'&&c.dataset.c!=cur);if(!c.classList.contains('hide'))c.classList.add('in')})};
+function vis(){return D.filter(d=>cur=='all'||d.c==cur)}
+function show(i){list=vis();idx=(i+list.length)%list.length;const d=list[idx];$('li').src=d.src;$('li').alt=d.t;$('lt').textContent=d.t;}
+function open(src){list=vis();let i=list.findIndex(d=>d.src==src);if(i<0){cur='all';list=D;i=D.findIndex(d=>d.src==src)}show(i);$('lb').classList.add('open');document.body.style.overflow='hidden'}
+function close(){$('lb').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const c=e.target.closest('.card,.track img');if(c&&!$('lb').classList.contains('open'))open(c.dataset.s)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList.contains('card'))open(e.target.dataset.s);if(!$('lb').classList.contains('open'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')show(idx+1);if(e.key=='ArrowRight')show(idx-1)});
+$('lx').onclick=close;$('lp').onclick=()=>show(idx-1);$('ln').onclick=()=>show(idx+1);
+$('lb').addEventListener('click',e=>{if(e.target.id=='lb')close()});
+let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(dx<0?idx-1:idx+1);sx=null});
+</script></body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="dd9a56ce-70f7-4585-b6d1-030fe0125de3" data-app-host="app.netlify.com" data-account-tier="free"></script>
